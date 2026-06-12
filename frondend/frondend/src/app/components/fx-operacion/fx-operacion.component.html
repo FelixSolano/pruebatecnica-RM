@@ -1,0 +1,78 @@
+<div class="container">
+  <h2>Registro de Operacion FX</h2>
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+  
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label>Moneda Origen</label>
+      <select formControlName="monedaOrigen">
+        <option value="">Seleccione</option>
+        <option value="USD">USD</option>
+        <option value="PEN">PEN</option>
+        <option value="EUR">EUR</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Moneda Destino</label>
+      <select formControlName="monedaDestino">
+        <option value="">Seleccione</option>
+        <option value="USD">USD</option>
+        <option value="PEN">PEN</option>
+        <option value="EUR">EUR</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Monto Origen</label>
+      <input type="number" formControlName="montoOrigen" step="0.01">
+    </div>
+
+    <div class="form-group">
+      <label>Tipo de Cambio</label>
+      <input type="number" formControlName="tipoCambio" step="0.000001">
+    </div>
+
+    <div class="form-group">
+      <label>Monto Destino (Calculado)</label>
+      <input type="number" [value]="montoDestinoCalculado" disabled>
+    </div>
+
+    <button type="submit" [disabled]="form.invalid">Registrar</button>
+  </form>
+
+  <hr>
+
+  <h2>Lista de Operaciones</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Origen</th>
+        <th>Destino</th>
+        <th>Monto Orig.</th>
+        <th>T.C.</th>
+        <th>Monto Dest.</th>
+        <th>Fecha</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let op of operaciones">
+        <td>{{ op.id }}</td>
+        <td>{{ op.monedaOrigen }}</td>
+        <td>{{ op.monedaDestino }}</td>
+        <td>{{ op.montoOrigen }}</td>
+        <td>{{ op.tipoCambio }}</td>
+        <td>{{ op.montoDestino }}</td>
+        <td>{{ op.fechaOperacion }}</td>
+        <td>{{ op.estado }}</td>
+        <td>
+          <button (click)="ejecutar(op.id)" [disabled]="op.estado === 'ANULADA' || op.estado === 'EJECUTADA'">Ejecutar</button>
+          <button (click)="anular(op.id)" [disabled]="op.estado === 'ANULADA'">Anular</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
